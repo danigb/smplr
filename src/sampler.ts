@@ -197,10 +197,9 @@ export function samplerToPreset(
     const spread = spreadKeyRanges(
       midiEntries.map(([midi, key]) => [midi, key] as [number, string]),
     );
-    for (let i = 0; i < midiEntries.length; i++) {
-      const [midi, key] = midiEntries[i];
-      const { keyRange, pitch } = spread[i];
-      entries.push({ midi, key, sampleName: key, keyRange, pitch });
+    // spread is sorted by MIDI, not in key order: take the key from each result
+    for (const { keyRange, pitch, sample: key } of spread) {
+      entries.push({ midi: pitch, key, sampleName: key, keyRange, pitch });
     }
   } else {
     // Mixed or all non-MIDI: exact ranges for MIDI keys, sequential for others

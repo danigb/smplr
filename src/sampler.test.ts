@@ -14,7 +14,7 @@ jest.mock("./smplr/load-audio", () => ({
   }),
 }));
 
-import { Sampler } from "./sampler";
+import { Sampler, samplerToPreset } from "./sampler";
 import type { SmplrPreset } from "./smplr/types";
 import { createAudioContextMock } from "./test-helpers";
 
@@ -111,5 +111,23 @@ describe("Sampler", () => {
     const p2 = sampler.reload(kitB);
     await Promise.all([p1, p2]);
     expect(typeof sampler.start({ note: 62 })).toBe("function");
+  });
+});
+
+describe("samplerToPreset", () => {
+  // Installs the global AudioBuffer that samplerToPreset checks values against.
+  beforeAll(() => createAudioContextMock());
+
+  it("keeps each sample's own key range and pitch regardless of key order", () => {
+    const { json } = samplerToPreset({ C5: "c5.ogg", C3: "c3.ogg" });
+    const regions = json.groups[0].regions;
+    expect(regions.find((r) => r.sample === "C3")).toMatchObject({
+      keyRange: [0, 60],
+      pitch: 48,
+    });
+    expect(regions.find((r) => r.sample === "C5")).toMatchObject({
+      keyRange: [61, 127],
+      pitch: 72,
+    });
   });
 });
