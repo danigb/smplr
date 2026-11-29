@@ -43,6 +43,16 @@ describe("Sampler", () => {
     expect(() => sampler.start({ note: "kick" })).not.toThrow();
   });
 
+  it("transposes by the note distance when no `detune` option is given", async () => {
+    const mock = createAudioContextMock();
+    const sampler = Sampler(mock.context, {
+      buffers: { C4: "https://example.test/c4.ogg" },
+    });
+    await sampler.ready;
+    sampler.start({ note: "D4" });
+    expect(mock.bufferSources[0].detune.value).toBe(200);
+  });
+
   it("constructs from a SmplrPreset via `{ preset }`", async () => {
     const preset: SmplrPreset = {
       samples: { baseUrl: "https://example.com/", formats: ["ogg"] },
