@@ -58,8 +58,8 @@ const PLAYBACK_KEYS = [
 ] as (keyof PlaybackParams)[];
 
 /**
- * Extract only PlaybackParams fields from a group or region object,
- * ignoring structural fields like keyRange, velRange, regions, etc.
+ * Extract only the defined PlaybackParams fields from a defaults, group or
+ * region object, ignoring structural fields like keyRange, velRange, regions, etc.
  */
 function pickPlaybackParams(obj: PlaybackParams): PlaybackParams {
   const result: PlaybackParams = {};
@@ -108,7 +108,7 @@ export function resolveParams(
   const merged: Required<Omit<PlaybackParams, NoDefaultKeys>> &
     Pick<PlaybackParams, NoDefaultKeys> = {
     ...PARAM_DEFAULTS,
-    ...defaults,
+    ...pickPlaybackParams(defaults ?? {}),
     ...pickPlaybackParams(group),
     ...pickPlaybackParams(region),
   };
