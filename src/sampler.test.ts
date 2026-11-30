@@ -140,4 +140,12 @@ describe("samplerToPreset", () => {
       pitch: 72,
     });
   });
+
+  it("writes only the given options into the preset defaults", () => {
+    expect(samplerToPreset({ C4: "c4.ogg" }).json.defaults).toEqual({});
+    expect(
+      samplerToPreset({ C4: "c4.ogg" }, { detune: 0, decayTime: 0.5 }).json
+        .defaults,
+    ).toEqual({ detune: 0, ampRelease: 0.5 });
+  });
 });

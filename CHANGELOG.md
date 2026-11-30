@@ -1,6 +1,6 @@
 # smplr
 
-## Unreleased
+## 1.3.0
 
 ### Added
 
@@ -21,6 +21,19 @@
   - `retrigger: "layer" | "release" | "cut"` sets what a repeated note does to the previous one.
   - `chokeFade` sets a dedicated fade when a voice is choked by `offBy`. Choked voices used to always use their release.
   - The SFZ import maps `loop_mode=one_shot`, `off_mode=fast` and `off_mode=time` with `off_time`.
+
+### Fixed
+
+- **`Sampler` without a `detune` option no longer plays notes with a `NaN`
+  detune.** Options left out (`detune`, `decayTime`, `lpfCutoffHz`) were stored
+  as `undefined` in the preset defaults and overrode the built-in values, which
+  also left the release time undefined. `Sampler` no longer writes them, and
+  undefined values in any preset's `defaults` are now ignored, like they
+  already were in groups and regions.
+- **`Sampler` maps each sample to its own notes when the `buffers` keys are not
+  in ascending order.** With `{ C5: ..., C3: ... }` each sample got the other's
+  key range and pitch, so notes played the wrong sample at the wrong
+  transposition.
 
 ## 1.2.1
 
