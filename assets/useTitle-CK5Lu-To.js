@@ -1,0 +1,1 @@
+import{D as e,E as t}from"./index-d5MTx-iH.js";var n=e(t());function r(e){(0,n.useEffect)(()=>{let t=document.title;return document.title=e,()=>{document.title=t}},[e])}export{r as t};
