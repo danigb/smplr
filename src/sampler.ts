@@ -251,10 +251,13 @@ export function samplerToPreset(
       },
     ],
     aliases: Object.keys(aliases).length > 0 ? aliases : undefined,
+    // Only the options that were given: an undefined key would shadow the built-in default
     defaults: {
-      ampRelease: options.decayTime,
-      lpfCutoffHz: options.lpfCutoffHz,
-      detune: options.detune,
+      ...(options.decayTime !== undefined && { ampRelease: options.decayTime }),
+      ...(options.lpfCutoffHz !== undefined && {
+        lpfCutoffHz: options.lpfCutoffHz,
+      }),
+      ...(options.detune !== undefined && { detune: options.detune }),
     },
   };
 
